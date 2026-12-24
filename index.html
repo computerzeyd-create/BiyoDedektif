@@ -201,10 +201,11 @@ function start(i){li=i;lv=LV[i];finalQuiz=lv.k=='fq';fqi=0;msg='';if(finalQuiz){
 function act(o){if(o.t=='t'){complete();return}o.d=true;
  if(o.t=='c'){ev.add(o.id);sfx('pick');const c=cl(o.id);toast(`🔍 ${c[0]}: ${c[1]}`);if(ev.size==5){fin=true;setTimeout(()=>toast(tt('alle')),3000)}}
  else{sfx(o.t=='l'?'pick':'win');if(objs.every(q=>q.t=='t'||q.d)){fin=true;fox=true;setTimeout(()=>toast(tt('fxb')),1500)}}hud()}
+function nextLevelIndex(){return S.diff=='easy'&&lv.s==2?li+2:li+1}
 function complete(skipFinalQuiz=false){finalQuiz=false;if(!S.x&&li+1>S.u)S.u=Math.min(li+1,LV.length-1);S.done=S.done||{};S.done[li]=1;save();sfx('win');
  $('rt').textContent=tt('done',(lv.z+1)+'.'+lv.s);
  $('rx').textContent=tt('dx')[lv.s-1];
- $('rn').classList.toggle('hide',li>=LV.length-1);go('res')}
+ const ni=nextLevelIndex();$('rn').classList.toggle('hide',ni>=LV.length||(S.diff=='easy'&&LV[ni]&&LV[ni].s==3));go('res')}
 /* ---------- notebook ---------- */
 const mtH=()=>{const m=MT[lv.z];let h=`<h3>${tt('mt')}</h3><p class="mut">${tt('mtd')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">`;
 for(let r=0;r<5;r++){const q=(r+2)%5;h+=`<button data-t="${r}" class="${mt==r?'on':''}" style="min-width:0"${mset.has(r)?' disabled':''}>${m[r][0]}</button><button data-s="${q}" style="min-width:0"${mset.has(q)?' disabled':''}>${m[q][1]}</button>`}
@@ -248,7 +249,7 @@ function applyLang(){document.documentElement.lang=S.lang;document.querySelector
 const clk=(id,fn)=>$(id).onclick=()=>{aI();sfx('ui');fn()};
 clk('bp',()=>{buildL();go('lsel')});clk('bdiff',()=>{diffReturn='menu';go('diff')});clk('deasy',()=>chooseDiff('easy'));clk('dhard',()=>chooseDiff('hard'));clk('lbk',()=>go('menu'));clk('bc',()=>{buildC();go('char')});clk('cb',()=>go('menu'));clk('bh',()=>go('how'));clk('hb',()=>go('menu'));
 clk('bm',()=>{prev='menu';go('opt')});clk('pm2',()=>{prev='pause';go('opt')});clk('obk',()=>go(prev));clk('nbtn',openNb);clk('prs',()=>go('play'));clk('pls',()=>{buildL();go('lsel')});
-clk('rn',()=>start(li+1));clk('rm',()=>{buildL();go('lsel')});
+clk('rn',()=>start(nextLevelIndex()));clk('rm',()=>{buildL();go('lsel')});
 const CODE='tübitak';
 function tryCode(){const i=$('ki'),v=i.value.trim().toLocaleLowerCase('tr');i.value='';
  if(v==CODE){S.x=S.x?0:1;save();buildL();$('km').textContent=tt(S.x?'unl':'lck');$('km').className='ok';sfx('win')}
